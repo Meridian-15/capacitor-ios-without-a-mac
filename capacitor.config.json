@@ -1,0 +1,8 @@
+{
+  "appId": "com.example.capacitorios",
+  "appName": "Capacitor iOS",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "automatic"
+  }
+}

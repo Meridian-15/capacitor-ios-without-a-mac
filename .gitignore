@@ -1,0 +1,11 @@
+node_modules/
+build/
+ios/
+.DS_Store
+*.p12
+*.mobileprovision
+*.p8
+*.cer
+*.csr
+*.key
+*.pem

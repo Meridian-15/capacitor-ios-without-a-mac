@@ -1,0 +1,20 @@
+{
+  "name": "capacitor-ios-without-a-mac",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build, screenshot, sign, and ship a Capacitor 9 iOS app from Windows or Linux using GitHub Actions.",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('Web assets ready in www/')\"",
+    "ios:sync": "npx cap sync ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "9.2.1",
+    "@capacitor/ios": "9.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.1"
+  }
+}
