@@ -23,7 +23,7 @@ restore() {
 }
 trap restore EXIT
 
-build_number="${GITHUB_RUN_NUMBER:-1}.${GITHUB_RUN_ATTEMPT:-1}"
+build_number="${CI_BUILD_NUMBER:-${GITHUB_RUN_NUMBER:-1}.${GITHUB_RUN_ATTEMPT:-1}}"
 
 # Patch manual signing settings strictly onto the app target's build configurations.
 python3 - "$pbxproj" "$IOS_SCHEME" "$SIGN_IDENTITY" "$SIGN_TEAM" "$SIGN_PROFILE" "$SIGN_BUNDLE_ID" "$build_number" <<'PY'
@@ -98,6 +98,10 @@ plutil -insert "provisioningProfiles.${SIGN_BUNDLE_ID//./\\.}" -string "$SIGN_PR
 
 xcodebuild -exportArchive -archivePath "$work/App.xcarchive" -exportPath "$work/out" -exportOptionsPlist "$options"
 
-mv -f "$work"/out/*.ipa build/App.ipa
+ipa_file="$(find "$work/out" -maxdepth 1 -name '*.ipa' | head -1)"
+if [ -z "$ipa_file" ]; then
+  stop "Export produced no .ipa" "xcodebuild -exportArchive finished without creating an .ipa file."
+fi
+mv -f "$ipa_file" build/App.ipa
 ditto -c -k --keepParent "$work/App.xcarchive/dSYMs" build/dSYMs.zip
 ls -lh build

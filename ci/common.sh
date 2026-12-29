@@ -4,7 +4,8 @@
 KEEP="${CI_KEEP:-${RUNNER_WORKSPACE:-$PWD/build}/capacitor-ios}"
 TEMP="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
 TEMP="${TEMP%/}"
-RUN="${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}"
+# Unique per run, attempt, and job so parallel runners on one self-hosted Mac do not collide.
+RUN="${GITHUB_RUN_ID:-local}-${GITHUB_RUN_ATTEMPT:-1}-${GITHUB_JOB:-job}"
 KEYCHAIN="$TEMP/ios-build-$RUN.keychain-db"
 PROFILES="${CI_PROFILES:-$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles}"
 IOS_DIR="${CI_IOS_DIR:-ios/App}"
@@ -23,8 +24,23 @@ tell() { if [ -n "${GITHUB_ENV:-}" ]; then echo "$1=$2" >> "$GITHUB_ENV"; else e
 listed_keychains() { security list-keychains -d user | sed -e 's/^[[:space:]]*"//' -e 's/"[[:space:]]*$//'; }
 
 LIST_LOCK="${TMPDIR:-/tmp}/ios-build-list.lock"
-lock_list() { local tries=0; until mkdir "$LIST_LOCK" 2>/dev/null || [ "$tries" -ge 100 ]; do tries=$((tries + 1)); sleep 0.1; done; }
-unlock_list() { rmdir "$LIST_LOCK" 2>/dev/null || true; }
+LIST_LOCKED=0
+lock_list() {
+  local tries=0
+  until mkdir "$LIST_LOCK" 2>/dev/null || [ "$tries" -ge 100 ]; do
+    tries=$((tries + 1))
+    sleep 0.1
+  done
+  if [ "$tries" -lt 100 ]; then
+    LIST_LOCKED=1
+  fi
+}
+unlock_list() {
+  if [ "${LIST_LOCKED:-0}" = 1 ]; then
+    rmdir "$LIST_LOCK" 2>/dev/null || true
+    LIST_LOCKED=0
+  fi
+}
 
 # Reads the app's bundle ID from CI_BUNDLE_ID, capacitor.config.*, or the Xcode project.
 bundle_id() {
