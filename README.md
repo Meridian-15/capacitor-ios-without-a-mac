@@ -4,7 +4,7 @@ Write your web app on Windows or Linux, let Capacitor generate the native iOS pr
 
 <img src="docs/simulator.png" width="230" alt="This template's Capacitor app in the iPhone simulator, captured by GitHub Actions">
 
-That's this repository's app on December 30, 2026, from [its first green run](https://github.com/Meridian-15/capacitor-ios-without-a-mac/actions/runs/52642515818): 8.5 minutes on GitHub's Mac, after 28 minutes of waiting for one.
+That's this repository's app on December 30, 2026, from [this run](https://github.com/Meridian-15/capacitor-ios-without-a-mac/actions/runs/52648441373): 11 minutes on GitHub's Mac, after 18 minutes of waiting for one. The run before it took 8.5 minutes, after 28 of waiting.
 
 We're [Roomier](https://roomier.dev/mac/capacitor-ios-without-a-mac), and we rent out Macs. If you need to tap through your app instead of waiting on CI screenshots, `npx -y roomier up` in your project folder on Windows or Linux builds it on a 16 GB Mac mini M6 and opens it in an iPhone simulator in your browser, with no ID check. It's US$139 a month, US$59 a week, or US$15 a day: a day or week ends on its own, and you can cancel a month any day and [only pay for the days you had it](https://roomier.dev/mac/order?for=month).
 
@@ -130,7 +130,7 @@ Checked on December 29, 2026:
 
 - `ci/selftest.sh` passed locally on macOS (missing secret messages, wrapped multiline base64 decoding, immediate deletion of decoded temp files, `GITHUB_JOB` isolation, expired/mismatched/Xcode-managed/missing-push-entitlement profile checks, six-hour keychain signing and cleanup, Xcode 27 selection skipping Release Candidates, `bundle_id` across `capacitor.config.json`, commented `capacitor.config.ts`, and `project.pbxproj` with extension targets, `check_ios_project` for missing `GoogleService-Info.plist` and `.entitlements`, `ci/prepare.sh` monorepo + pnpm + custom `webDir` + CocoaPods, `ci/simulator.sh` and `ci/unsigned.sh` with spaced `My App.app` skipping `AppTests.app`, `ci/archive.sh` target-only `project.pbxproj` patcher with hyphenated bundle ID, literal `Info.plist` version patching and restore, and `ci/upload.sh` CRLF stripping, ID trimming, and base64 `.p8` rejection).
 - Package versions (`@capacitor/core`, `@capacitor/ios`, `@capacitor/cli` `9.2.1`, `8.7.2`, `7.6.11`), runner labels (`xcode-27`, `ubuntu-slim`), GitHub Actions versions (`v7`), competitor pricing, and documentation URLs were checked against their live sources today.
-- **Checked on GitHub on December 30, 2026:** [a full run on `xcode-27`](https://github.com/Meridian-15/capacitor-ios-without-a-mac/actions/runs/52642515818), with the simulator screenshot above and the unsigned `.ipa`.
+- **Checked on GitHub on December 30, 2026:** [a full run on `xcode-27`](https://github.com/Meridian-15/capacitor-ios-without-a-mac/actions/runs/52648441373), with the simulator screenshot above and the unsigned `.ipa`.
 - **Not checked:** signing with a real Apple Developer account and the upload to TestFlight.
 
 ```sh
