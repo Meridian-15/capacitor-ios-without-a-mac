@@ -22,6 +22,15 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# Optional overrides for existing apps (uncomment what you need):
+# env:
+#   CI_APP_DIR: apps/mobile          # subfolder in a monorepo
+#   CI_BUILD_CMD: npm run build      # custom web build command
+#   CI_PACKAGE_MANAGER: CocoaPods    # when ios/ is not committed and a plugin lacks Package.swift
+#   CI_SCHEME: App                   # custom Xcode scheme
+#   CI_BUILD_NUMBER: "100"           # when TestFlight already has a higher build number
+#   CI_MARKETING_VERSION: "1.2.0"    # when ios/ is not committed and version is not 1.0
+
 jobs:
   # Runs on every push and pull request. Needs no Apple account and no secrets.
   # Builds for the simulator, boots an iPhone simulator to save a screenshot,

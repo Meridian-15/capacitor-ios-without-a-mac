@@ -45,6 +45,16 @@ case "$ours" in
   $app) ;;
   *) stop "The profile is for another app" "It's for $app, and this app is $ours. Change appId in capacitor.config.json (or capacitor.config.ts), or make a profile for $ours at https://developer.apple.com/account/resources/profiles." ;;
 esac
+
+# Check push entitlement mismatch upfront if the app target declares aps-environment.
+ent_file="$(app_entitlements_file || true)"
+if [ -n "$ent_file" ]; then
+  app_aps="$(plutil -extract aps-environment raw "$ent_file" 2>/dev/null || true)"
+  if [ -n "$app_aps" ] && [ -z "$(read_profile Entitlements.aps-environment)" ]; then
+    stop "The profile is missing Push Notifications" "$ent_file requests the aps-environment entitlement, but provisioning profile \"$name\" does not include it. Enable Push Notifications on your App ID at https://developer.apple.com/account/resources/identifiers, regenerate the profile, and replace PROVISIONING_PROFILE."
+  fi
+fi
+
 if [ "$(read_profile ProvisionsAllDevices)" = true ]; then method=enterprise
 elif [ "$(read_profile Entitlements.get-task-allow)" = true ]; then method=debugging
 elif [ -n "$(read_profile ProvisionedDevices)" ]; then method=release-testing

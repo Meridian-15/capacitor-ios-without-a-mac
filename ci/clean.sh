@@ -34,11 +34,11 @@ fi
 
 if [ -d "$KEEP" ]; then
   while IFS= read -r note; do take_profile "$note"; done < <(find "$KEEP" -maxdepth 1 -name 'profile-*' -mmin +360)
-  if [ -d "$KEEP/derived-data" ]; then
+  if [ -d "$KEEP/derived-data" ] || [ -d "$KEEP/spm" ]; then
     if [ ! -e "$KEEP/since" ]; then touch "$KEEP/since"; fi
     if [ -n "$(find "$KEEP/since" -mtime +"$days")" ]; then
-      echo "Removed compiled pieces older than $days days: $(du -sh "$KEEP/derived-data" | cut -f1)"
-      rm -rf "${KEEP:?}/derived-data" "${KEEP:?}/since"
+      echo "Removed cached build pieces older than $days days"
+      rm -rf "${KEEP:?}/derived-data" "${KEEP:?}/spm" "${KEEP:?}/since"
     fi
   fi
 fi
